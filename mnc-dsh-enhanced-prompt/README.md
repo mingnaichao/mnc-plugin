@@ -2,8 +2,6 @@
 
 面向 DeepSeek Harness（DSH）的提示词增强插件。它在输入框旁放一个按钮：读取当前草稿，调用模型把它改写成更清晰、更完整、可直接执行的提示词，然后**原地**替换回输入框——不发送消息，也不会自动执行任何任务。
 
-实现结构、HTTP 信封、Client 槽位和配置方式参考了 `dsh-prompt-rewriter` v1.14.0；包名、Loader 行、Client 模块、路由、配置键、Locale 命名空间、槽位 id 和斜杠命令均使用 `mnc-dsh-enhanced-prompt` 或对应前缀，因此两个插件可以在同一个 profile 中共存，也可以按本文件的迁移表替换原插件。v1.1.0 新增了与参考插件规则正文一致的「意图优先」模式，以及对应的模式菜单与快捷键；v1.2.0 对齐了输入框按钮的鲸鱼尾图标、旋转动画与状态反馈样式；v1.2.1 让输入框文本为空时隐藏整套增强控件；v1.3.0 移除了 WorkBuddy 模式；v1.3.1 将忙碌提示精简为「点击停止」；v1.3.2 将无需改动提示精简为「无需改动」；v1.3.3 精简图标素材的来源说明；v1.3.4 补充四种模式的具体区别与使用场景；v1.3.5 将模式显示名精简为「意图优先」。
-
 ## 功能
 
 - **一键原地改写**：输入框右侧的鲸鱼尾按钮把草稿改写成更清晰的提示词，结果直接回填到输入框。
@@ -95,7 +93,7 @@ dsh plugin --profile desktop add "$PWD"
 ```sh
 cd /path/to/mnc-dsh-enhanced-prompt
 npm pack
-dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.5.tgz
+dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.6.tgz
 ```
 
 ### 启用检查
