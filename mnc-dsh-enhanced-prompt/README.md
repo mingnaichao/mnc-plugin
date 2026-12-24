@@ -93,7 +93,7 @@ dsh plugin --profile desktop add "$PWD"
 ```sh
 cd /path/to/mnc-dsh-enhanced-prompt
 npm pack
-dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.6.tgz
+dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.7.tgz
 ```
 
 ### 启用检查
@@ -448,4 +448,4 @@ npm pack --dry-run     # 检查实际打包文件
 
 ## 许可与来源
 
-代码采用 MIT，见 [LICENSE](LICENSE)。实现结构和交互流程参考了 `dsh-prompt-rewriter` v1.14.0（MIT）；输入框芯片/命令的替换、撤销适配逻辑、新增的意图优先规则正文，以及经其转引的 MIT 鲸鱼尾轮廓取自上游并保留版权与许可声明；其余规则文本、设置界面、渐变底图及 MNC 徽标为本项目独立编写。未使用许可不明的 DeepSeek 品牌「大肥鱼」图标。详见 [NOTICE.md](NOTICE.md)。
+代码采用 MIT，见 [LICENSE](LICENSE)。实现结构和交互流程参考了 `dsh-prompt-rewriter` v1.14.0（MIT）；输入框芯片/命令的替换、撤销适配逻辑、新增的意图优先规则正文，以及经其转引的 MIT 鲸鱼尾轮廓取自上游并保留版权与许可声明；其余规则文本、设置界面、渐变底图及 MNC 徽标为本项目独立编写。详见 [NOTICE.md](NOTICE.md)。
