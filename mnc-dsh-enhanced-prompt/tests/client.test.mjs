@@ -150,6 +150,26 @@ test('empty or whitespace-only input has no enhanceable draft', () => {
   assert.equal(isDraftPresent('  x  '), true);
 });
 
+test('mode hints explain what each mode does and when to use it', () => {
+  const { plugin } = loadClient();
+  const { DICTIONARIES } = plugin.__testing;
+  assert.match(DICTIONARIES.zh['rules.balancedHint'], /日常/);
+  assert.match(DICTIONARIES.zh['rules.minimalHint'], /润色/);
+  assert.match(DICTIONARIES.zh['rules.technicalHint'], /代码/);
+  assert.match(DICTIONARIES.zh['rules.intentFirstHint'], /模糊/);
+  assert.match(DICTIONARIES.zh['settings.rules.hint'], /日常默认用均衡/);
+  assert.match(DICTIONARIES.zh['settings.rules.hint'], /小幅润色用简洁/);
+  assert.match(DICTIONARIES.zh['settings.rules.hint'], /代码与工程需求用技术/);
+  assert.match(DICTIONARIES.zh['settings.rules.hint'], /完整执行说明用意图优先/);
+
+  assert.match(DICTIONARIES.en['rules.balancedHint'], /everyday/i);
+  assert.match(DICTIONARIES.en['rules.minimalHint'], /polish/i);
+  assert.match(DICTIONARIES.en['rules.technicalHint'], /code/i);
+  assert.match(DICTIONARIES.en['rules.intentFirstHint'], /thin draft|execution brief/i);
+  assert.match(DICTIONARIES.en['settings.rules.hint'], /Balanced for everyday use/);
+  assert.match(DICTIONARIES.en['settings.rules.hint'], /Intent-first for vague drafts/);
+});
+
 test('zh/en dictionaries stay in parity and every literal t() key is translated', () => {
   const { plugin } = loadClient();
   const { DICTIONARIES } = plugin.__testing;

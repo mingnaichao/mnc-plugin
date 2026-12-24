@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "MNC prompt enhance",
-    "description": "Adds a composer button that rewrites the current draft into a clearer prompt while preserving its intent and key constraints, then puts it back without sending. Includes four modes (including Intent-first), a mode menu, one-click undo, model settings, and configurable shortcuts."
+    "description": "Adds a composer button that rewrites the current draft into a clearer prompt while preserving its intent and key constraints, then puts it back without sending. Four modes: Balanced (everyday default), Minimal (light polish), Technical (code and engineering), and Intent-first (turn a vague draft into a complete request). Includes a mode menu, one-click undo, model settings, and configurable shortcuts."
   }
 }

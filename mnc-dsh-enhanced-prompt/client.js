@@ -20,8 +20,8 @@ window.__ModuleLoader__.load({
     const NS = PLUGIN_ID;
 
     // MIT-licensed whale-tail contours (36 frames) used for the idle mark and the busy twist animation.
-    // Copied unchanged from dsh-prompt-rewriter v1.14.0, which attributes them to dsh-status-rotator
-    // v0.38.0 by 01Virex (MIT). See NOTICE.md for the full upstream license.
+    // Copied unchanged from dsh-prompt-rewriter v1.14.0, which attributes them to
+    // 01Virex (MIT). See NOTICE.md for the full upstream license.
     const TWIST_VIEWBOX = "20 40 300 240";
     const TWIST_FRAMES = [
       "M88 84 L93 73 L101 68 L112 68 L125 74 L159 84 L163 87 L168 88 L169 90 L176 93 L179 97 L181 97 L197 118 L233 120 L247 124 L260 130 L285 136 L290 140 L293 146 L292 159 L287 168 L277 178 L262 187 L238 193 L206 195 L202 196 L198 200 L196 205 L196 217 L200 239 L201 262 L196 269 L189 269 L185 266 L184 263 L183 239 L179 217 L180 200 L185 189 L190 184 L201 179 L239 176 L257 171 L267 165 L273 159 L276 151 L262 148 L232 137 L192 134 L184 129 L175 115 L167 107 L160 104 L159 102 L123 91 L111 85 L105 85 L105 98 L112 115 L125 130 L127 130 L135 139 L140 141 L156 156 L163 171 L162 191 L145 231 L139 264 L135 269 L127 269 L124 267 L122 262 L126 238 L132 218 L143 195 L147 176 L143 166 L122 148 L120 148 L104 132 L104 130 L95 119 L89 104 Z",
@@ -1447,10 +1447,10 @@ window.__ModuleLoader__.load({
         'rules.minimal': '简洁',
         'rules.technical': '技术',
         'rules.intentFirst': '意图优先（MNC）',
-        'rules.balancedHint': '补齐目标、输入、范围、输出与质量标准，适合一句话的草稿。',
-        'rules.minimalHint': '尽量保留原句，只消除歧义、补上明确缺失的表达，不扩写需求。',
-        'rules.technicalHint': '把工程、自动化、代码类需求写得更可执行，但不添加草稿未要求的技术或范围。',
-        'rules.intentFirstHint': '复现参考插件的意图优先规则：先推断真正目标，再补齐目标、输入、范围、方法、输出与质量标准，允许扩写并要求保留事实；附加 MNC 保真守卫。',
+        'rules.balancedHint': '适合日常草稿或拿不准选哪个模式时：补齐目标、输入、范围、输出与质量标准，只添加与任务有关的细节，通常约为原文的 1.2–3 倍。',
+        'rules.minimalHint': '适合只想润色措辞、不想改变原文结构和长度时：尽量保留原句，只消除歧义和修正表达，通常不超过原文的 1.8 倍。',
+        'rules.technicalHint': '适合写代码、接口、测试、自动化等技术需求：补全输入、环境、约束、交付物与验收标准，不擅自添加技术栈或功能范围。',
+        'rules.intentFirstHint': '适合很模糊的一句话草稿，或希望得到完整执行说明时：先推断真正目标，再按目标、输入、范围、方法、输出、质量标准扩写，通常可达原文的 2–5 倍；保留事实与约束。',
         'rules.abbr.balanced': '均',
         'rules.abbr.minimal': '简',
         'rules.abbr.technical': '技',
@@ -1487,7 +1487,7 @@ window.__ModuleLoader__.load({
         'settings.model.empty': '当前没有可选择的模型。',
         'settings.model.loadError': '读取模型列表失败；仍可保存其他设置，稍后刷新页面重试。',
         'settings.rules.title': '增强模式',
-        'settings.rules.hint': '模式决定改写力度与补全方式；四种模式都要求不回答草稿、不反问并保留原始约束。意图优先模式复现参考插件的同名规则，并额外附加 MNC 保真守卫；可在输入框的徽标、右键或模式快捷键切换。输入框文本为空时，增强按钮、模式徽标和提示都会隐藏。',
+        'settings.rules.hint': '四种模式共享同一套安全约定：不回答草稿、不反问、保留原意与关键约束。选择建议：日常默认用均衡；只想小幅润色用简洁；代码与工程需求用技术；模糊草稿或需要完整执行说明用意图优先。可在输入框的徽标、右键或模式快捷键切换；输入框文本为空时，增强按钮、模式徽标和提示都会隐藏。',
         'settings.context.title': '参考之前的对话',
         'settings.context.hint': '开启后会把当前会话中最近的文字消息作为数据参考，帮助处理“继续”“这个方案”等指代，并保留已经确认的约束。输入框里有蓝点表示下一次会参考上下文。',
         'settings.shortcut.title': '启用快捷键',
@@ -1533,10 +1533,10 @@ window.__ModuleLoader__.load({
         'rules.minimal': 'Minimal',
         'rules.technical': 'Technical',
         'rules.intentFirst': 'Intent-first (MNC)',
-        'rules.balancedHint': 'Clarifies the goal, inputs, scope, output and quality bar; best for a one-line draft.',
-        'rules.minimalHint': 'Keeps your wording and makes only the smallest useful edits; does not expand scope.',
-        'rules.technicalHint': 'Makes engineering, automation and coding requests implementation-ready without adding an unrequested stack or scope.',
-        'rules.intentFirstHint': 'Reproduces the reference intent-first rules: infer the real goal, then complete goal, inputs, scope, method, output and quality bar. It may expand a thin draft and requires preserving facts; the MNC preservation guard is appended.',
+        'rules.balancedHint': 'Best for everyday drafts or when unsure which mode to choose: fills in goal, inputs, scope, output and quality bar, adding only task-relevant detail — usually about 1.2–3× the draft.',
+        'rules.minimalHint': 'Best when you only want to polish wording without changing structure or length: keeps your phrasing and makes the smallest useful edits, usually no more than about 1.8× the draft.',
+        'rules.technicalHint': 'Best for code, APIs, tests and automation: completes inputs, environment, constraints, deliverables and acceptance checks without adding an unrequested stack or feature scope.',
+        'rules.intentFirstHint': 'Best for a very thin draft or when you want a complete execution brief: infers the real goal, then expands goal, inputs, scope, method, output and quality bar — usually about 2–5× the draft while preserving facts and constraints.',
         'rules.abbr.balanced': 'B',
         'rules.abbr.minimal': 'Min',
         'rules.abbr.technical': 'T',
@@ -1573,7 +1573,7 @@ window.__ModuleLoader__.load({
         'settings.model.empty': 'No models are available right now.',
         'settings.model.loadError': 'Could not load the model list. Other settings can still be saved; refresh the page to retry.',
         'settings.rules.title': 'Enhancement mode',
-        'settings.rules.hint': 'The mode controls rewrite strength and completion. All four forbid answering the draft or asking the user a question, and require keeping the original constraints. The Intent-first mode reproduces the reference rule set with an additional MNC preservation guard; switch modes from the composer badge, right-click, or the mode shortcut. When the composer text is empty, the enhance control, mode badge, and notices are hidden.',
+        'settings.rules.hint': 'All four modes share the same safety contract: do not answer the draft, do not ask the user a question, and preserve intent and hard constraints. Which to choose: Balanced for everyday use; Minimal for light polishing; Technical for code and engineering; Intent-first for vague drafts or a complete execution brief. Switch from the composer badge, right-click, or the mode shortcut; all controls and notices are hidden while the composer is empty.',
         'settings.context.title': 'Use earlier messages',
         'settings.context.hint': 'When on, recent text turns from this conversation are included as data to resolve references such as “continue” and keep settled constraints. A blue dot on the composer means the next run will use context.',
         'settings.shortcut.title': 'Enable shortcut',

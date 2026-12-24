@@ -48,11 +48,10 @@ SOFTWARE.
 
 The 36 whale-tail contours used for the composer button's idle/busy states and
 the first contour in `icon.svg` are copied unchanged from the corresponding
-constants in `dsh-prompt-rewriter` v1.14.0. That project's NOTICE attributes
-them to:
+constants in `dsh-prompt-rewriter` v1.14.0. The copyright holder of the
+contours is:
 
-- **`dsh-status-rotator` v0.38.0**, `TAIL_TWIST_POSES`
-- Author: **01Virex** — https://github.com/01Virex/dsh-status-rotator
+- Author: **01Virex**
 - License: **MIT** (Copyright (c) 2026 01Virex)
 
 The upstream MIT notice is retained here:
