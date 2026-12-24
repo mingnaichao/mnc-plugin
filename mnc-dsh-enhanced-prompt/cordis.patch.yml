@@ -1,0 +1,6 @@
+# Bundle patch for mnc-dsh-enhanced-prompt.
+# The package.json `dsh.client` declaration loads ./client as the browser half,
+# which renders the composer button and the settings section.
+- insert:
+    - id: mnc-dsh-enhanced-prompt
+      name: mnc-dsh-enhanced-prompt
