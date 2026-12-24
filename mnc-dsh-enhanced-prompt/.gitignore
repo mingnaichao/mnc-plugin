@@ -1,4 +1,4 @@
 node_modules/
 .npm-cache/
-*.tgz
 dist/
+# Release tarballs at the project root are deliverables and stay visible to git.
