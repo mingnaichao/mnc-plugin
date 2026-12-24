@@ -255,7 +255,9 @@ test('client apply registers only mnc-prefixed locale and slot ids, and installs
   assert.equal(dictionaryRegistrations[0].namespace, 'mnc-dsh-enhanced-prompt');
   assert.equal(dictionaryRegistrations[0].dictionaries.zh['nav'], '提示词增强（MNC）');
   assert.equal(dictionaryRegistrations[0].dictionaries.en['nav'], 'MNC prompt enhance');
-  assert.equal(dictionaryRegistrations[0].dictionaries.zh['rules.intentFirst'], '意图优先（MNC）');
+  assert.equal(dictionaryRegistrations[0].dictionaries.zh['rules.intentFirst'], '意图优先');
+  assert.equal(dictionaryRegistrations[0].dictionaries.en['rules.intentFirst'], 'Intent-first');
+  assert.equal(dictionaryRegistrations[0].dictionaries.zh['state.status.intentFirst'], '已用「意图优先」模式增强 · 可点击回退');
   assert.equal(dictionaryRegistrations[0].dictionaries.zh['rules.workbuddy'], undefined);
   assert.equal(dictionaryRegistrations[0].dictionaries.en['settings.ruleShortcut.title'], 'Enable mode-switch shortcut');
 
