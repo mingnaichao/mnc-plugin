@@ -59,6 +59,7 @@ test('plugin descriptions name all four modes and their use cases', () => {
   assert.match(en, /Minimal \(light polish\)/);
   assert.match(en, /Technical \(code and engineering\)/);
   assert.match(en, /Intent-first \(turn a vague draft into a complete request\)/);
+  assert.match(readme, /\| \*\*意图优先\*\* \| MNC \|/);
 });
 
 test('host source contains no legacy prompt-enhance route and client uses only the new prefix', () => {

@@ -170,6 +170,13 @@ test('mode hints explain what each mode does and when to use it', () => {
   assert.match(DICTIONARIES.en['settings.rules.hint'], /Intent-first for vague drafts/);
 });
 
+test('intent-first uses MNC as its mode abbreviation', () => {
+  const { plugin } = loadClient();
+  const { DICTIONARIES } = plugin.__testing;
+  assert.equal(DICTIONARIES.zh['rules.abbr.intentFirst'], 'MNC');
+  assert.equal(DICTIONARIES.en['rules.abbr.intentFirst'], 'MNC');
+});
+
 test('zh/en dictionaries stay in parity and every literal t() key is translated', () => {
   const { plugin } = loadClient();
   const { DICTIONARIES } = plugin.__testing;
