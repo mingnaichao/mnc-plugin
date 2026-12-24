@@ -139,7 +139,6 @@ window.__ModuleLoader__.load({
 .mnc-dep_button[data-busy="true"]{color:var(--dsw-alias-brand-primary,#4176e6);cursor:progress}
 .mnc-dep_button[data-state="undo"]{color:var(--dsw-alias-brand-primary,#4176e6)}
 .mnc-dep_button[data-state="error"]{color:var(--dsw-alias-state-error-primary)}
-.mnc-dep_contextDot{position:absolute;right:2px;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--dsw-alias-brand-primary,#4176e6);pointer-events:none}
 .mnc-dep_tail{display:block;width:20px;height:16px;overflow:visible;color:currentColor}
 .mnc-dep_twist{display:block;width:20px;height:16px;overflow:visible;color:var(--dsw-alias-brand-primary,#4176e6)}
 .mnc-dep_tail path,.mnc-dep_twist path{fill:currentColor;fill-rule:evenodd}
@@ -1118,8 +1117,7 @@ window.__ModuleLoader__.load({
             ? h(WhaleTailIcon, { busy: true })
             : canUndo
               ? h(UndoIcon)
-              : failure !== null ? h(RetryIcon) : h(WhaleTailIcon),
-          showContextMark ? h('span', { className: 'mnc-dep_contextDot', 'aria-hidden': 'true' }) : null),
+              : failure !== null ? h(RetryIcon) : h(WhaleTailIcon)),
         h('button', {
           type: 'button',
           ref: badgeRef,
@@ -1489,7 +1487,7 @@ window.__ModuleLoader__.load({
         'settings.rules.title': '增强模式',
         'settings.rules.hint': '四种模式共享同一套安全约定：不回答草稿、不反问、保留原意与关键约束。选择建议：日常默认用均衡；只想小幅润色用简洁；代码与工程需求用技术；模糊草稿或需要完整执行说明用意图优先。可在输入框的徽标、右键或模式快捷键切换；输入框文本为空时，增强按钮、模式徽标和提示都会隐藏。',
         'settings.context.title': '参考之前的对话',
-        'settings.context.hint': '开启后会把当前会话中最近的文字消息作为数据参考，帮助处理“继续”“这个方案”等指代，并保留已经确认的约束。输入框里有蓝点表示下一次会参考上下文。',
+        'settings.context.hint': '开启后会把当前会话中最近的文字消息作为数据参考，帮助处理“继续”“这个方案”等指代，并保留已经确认的约束。',
         'settings.shortcut.title': '启用快捷键',
         'settings.shortcut.masterHint': '快捷键总开关：关闭后，增强快捷键与模式切换快捷键都不生效。',
         'settings.shortcut.inputLabel': '增强快捷键组合',
@@ -1575,7 +1573,7 @@ window.__ModuleLoader__.load({
         'settings.rules.title': 'Enhancement mode',
         'settings.rules.hint': 'All four modes share the same safety contract: do not answer the draft, do not ask the user a question, and preserve intent and hard constraints. Which to choose: Balanced for everyday use; Minimal for light polishing; Technical for code and engineering; Intent-first for vague drafts or a complete execution brief. Switch from the composer badge, right-click, or the mode shortcut; all controls and notices are hidden while the composer is empty.',
         'settings.context.title': 'Use earlier messages',
-        'settings.context.hint': 'When on, recent text turns from this conversation are included as data to resolve references such as “continue” and keep settled constraints. A blue dot on the composer means the next run will use context.',
+        'settings.context.hint': 'When on, recent text turns from this conversation are included as data to resolve references such as “continue” and keep settled constraints.',
         'settings.shortcut.title': 'Enable shortcut',
         'settings.shortcut.masterHint': 'Shortcut master switch: when off, both the enhance shortcut and the mode-switch shortcut do nothing.',
         'settings.shortcut.inputLabel': 'Enhance shortcut combination',

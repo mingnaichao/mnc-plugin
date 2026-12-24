@@ -150,6 +150,14 @@ test('empty or whitespace-only input has no enhanceable draft', () => {
   assert.equal(isDraftPresent('  x  '), true);
 });
 
+test('context availability no longer renders a separate dot', () => {
+  assert.doesNotMatch(source, /mnc-dep_contextDot/);
+  const { plugin } = loadClient();
+  const { DICTIONARIES } = plugin.__testing;
+  assert.doesNotMatch(DICTIONARIES.zh['settings.context.hint'], /蓝点/);
+  assert.doesNotMatch(DICTIONARIES.en['settings.context.hint'], /blue dot/i);
+});
+
 test('mode hints explain what each mode does and when to use it', () => {
   const { plugin } = loadClient();
   const { DICTIONARIES } = plugin.__testing;
