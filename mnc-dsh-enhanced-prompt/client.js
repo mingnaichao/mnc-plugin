@@ -151,12 +151,22 @@ window.__ModuleLoader__.load({
 .mnc-dep_ruleMenu{position:fixed;z-index:10000;display:flex;flex-direction:column;gap:2px;box-sizing:border-box;width:240px;padding:6px;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-menu-surface-fill,var(--dsw-alias-bg-overlay));-webkit-backdrop-filter:var(--dsw-menu-backdrop-filter);backdrop-filter:var(--dsw-menu-backdrop-filter)}
 .mnc-dep_ruleMenu:focus{outline:none}
 .mnc-dep_ruleGroupLabel{padding:4px 8px 2px;color:var(--dsw-alias-label-secondary);font-size:10px;font-weight:600;line-height:1.4}
-.mnc-dep_ruleItem{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;height:30px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.mnc-dep_ruleItem{position:relative;display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;height:30px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;text-align:left;cursor:pointer}
 .mnc-dep_ruleItem:hover,.mnc-dep_ruleItem[data-active="true"]{background:var(--dsw-alias-interactive-bg-hover,var(--dsw-alias-bg-layer-2))}
 .mnc-dep_ruleItem:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-2px}
 .mnc-dep_ruleMark{display:inline-block;flex:0 0 auto;width:10px;height:10px;color:var(--dsw-alias-brand-primary);font-size:10px;line-height:10px;text-align:center}
 .mnc-dep_ruleLabel{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mnc-dep_ruleHint{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-sizing:border-box;width:14px;height:14px;margin:0 -2px 0 0;border:1px solid var(--dsw-alias-border-l2);border-radius:50%;color:var(--dsw-alias-label-tertiary);font-size:10px;font-weight:600;line-height:1;cursor:help}
+.mnc-dep_ruleHint:hover{color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l3)}
 .mnc-dep_ruleAbbr{flex:0 0 auto;color:var(--dsw-alias-label-secondary);font-size:10px}
+.mnc-dep_ruleTip{position:absolute;z-index:5;box-sizing:border-box;width:280px;max-width:calc(100vw - 24px);padding:8px 10px;border-radius:var(--dsw-radius-sm,6px);background:var(--dsw-alias-tooltip-bg);box-shadow:var(--dsw-shadow-lv2,0 4px 12px rgba(0,0,0,.16));color:var(--dsw-alias-tooltip-label);font-size:12px;font-weight:400;line-height:18px;text-align:left;white-space:normal;overflow-wrap:break-word;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 120ms ease,visibility 120ms ease}
+.mnc-dep_ruleHint:hover ~ .mnc-dep_ruleTip{opacity:1;visibility:visible}
+.mnc-dep_ruleMenu[data-tip-placement="left"] .mnc-dep_ruleTip{right:calc(100% + 10px);top:50%;transform:translateY(-50%)}
+.mnc-dep_ruleMenu[data-tip-placement="right"] .mnc-dep_ruleTip{left:calc(100% + 10px);top:50%;transform:translateY(-50%)}
+.mnc-dep_ruleMenu[data-tip-placement="inside"] .mnc-dep_ruleTip{right:0;left:0;width:auto;top:50%;transform:translateY(-50%)}
+.mnc-dep_ruleMenu[data-tip-align="top"]:not([data-tip-placement="inside"]) .mnc-dep_ruleTip{top:0;bottom:auto;transform:none}
+.mnc-dep_ruleMenu[data-tip-align="bottom"]:not([data-tip-placement="inside"]) .mnc-dep_ruleTip{top:auto;bottom:0;transform:none}
+@media (prefers-reduced-motion:reduce){.mnc-dep_ruleTip{transition:none}}
 .mnc-dep_notice{display:inline-block;box-sizing:border-box;min-width:0;max-width:clamp(160px,36vw,320px);padding:0 4px;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .mnc-dep_notice[data-tone="error"]{color:var(--dsw-alias-state-error-primary)}
 .mnc-dep_notice:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;border-radius:4px}
@@ -629,6 +639,7 @@ window.__ModuleLoader__.load({
       const ruleItems = RULE_IDS.map((id) => ({
         value: id,
         label: t(RULE_LABEL_KEYS[id]),
+        hint: t(RULE_HINT_KEYS[id]),
         abbr: t(RULE_ABBR_KEYS[id]),
       }));
 
@@ -791,18 +802,28 @@ window.__ModuleLoader__.load({
         const viewportHeight = typeof window !== 'undefined' && Number.isFinite(window.innerHeight) ? window.innerHeight : 768;
         const menuWidth = 240;
         const menuHeight = (ruleItems.length + 1) * 32 + 20;
+        let top = Math.max(8, viewportHeight - menuHeight - 96);
+        let left = Math.max(8, viewportWidth - menuWidth - 24);
         if (rect !== null && Number.isFinite(rect.top)) {
-          const left = Math.min(Math.max(8, rect.right - menuWidth), Math.max(8, viewportWidth - menuWidth - 8));
+          left = Math.min(Math.max(8, rect.right - menuWidth), Math.max(8, viewportWidth - menuWidth - 8));
           const below = rect.bottom + 8;
-          const top = below + menuHeight <= viewportHeight - 8
+          top = below + menuHeight <= viewportHeight - 8
             ? below
             : Math.max(8, rect.top - menuHeight - 8);
-          return { top, left };
         }
-        return {
-          top: Math.max(8, viewportHeight - menuHeight - 96),
-          left: Math.max(8, viewportWidth - menuWidth - 24),
-        };
+        const tipWidth = 280;
+        const tipGap = 10;
+        const tipPlacement = left - tipWidth - tipGap >= 8
+          ? 'left'
+          : viewportWidth - (left + menuWidth) - tipGap >= tipWidth + 8
+            ? 'right'
+            : 'inside';
+        const tipAlign = top < 112
+          ? 'top'
+          : top + menuHeight > viewportHeight - 112
+            ? 'bottom'
+            : 'center';
+        return { top, left, tipPlacement, tipAlign };
       };
 
       const closeRuleMenu = (restoreFocus) => {
@@ -894,6 +915,8 @@ window.__ModuleLoader__.load({
           tabIndex: -1,
           style: { top: `${ruleMenu.top}px`, left: `${ruleMenu.left}px` },
           onKeyDown: onRuleMenuKeyDown,
+          'data-tip-placement': ruleMenu.tipPlacement,
+          'data-tip-align': ruleMenu.tipAlign,
         }, h('div', { className: 'mnc-dep_ruleGroupLabel', 'aria-hidden': 'true' }, t('rules.group')),
         ruleItems.map((item, index) => h('button', {
           key: item.value,
@@ -902,6 +925,7 @@ window.__ModuleLoader__.load({
           role: 'menuitemradio',
           className: 'mnc-dep_ruleItem',
           'aria-checked': item.value === currentRule,
+          'aria-describedby': `mnc-dep-rule-tip-${index}`,
           'data-active': index === ruleActiveIndex ? 'true' : 'false',
           tabIndex: -1,
           onMouseDown: (event) => event.preventDefault(),
@@ -910,7 +934,16 @@ window.__ModuleLoader__.load({
         },
           h('span', { className: 'mnc-dep_ruleMark', 'aria-hidden': 'true' }, item.value === currentRule ? '●' : ''),
           h('span', { className: 'mnc-dep_ruleLabel' }, item.label),
-          h('span', { className: 'mnc-dep_ruleAbbr', 'aria-hidden': 'true' }, item.abbr))));
+          h('span', {
+            className: 'mnc-dep_ruleHint',
+            'aria-hidden': 'true',
+            onClick: (event) => {
+              event.preventDefault();
+              event.stopPropagation();
+            },
+          }, '?'),
+          h('span', { className: 'mnc-dep_ruleAbbr', 'aria-hidden': 'true' }, item.abbr),
+          h('span', { id: `mnc-dep-rule-tip-${index}`, role: 'tooltip', className: 'mnc-dep_ruleTip' }, item.hint))));
         if (createPortal !== null && typeof document !== 'undefined' && document.body !== undefined && document.body !== null) {
           try { return createPortal(menu, document.body); } catch {}
         }

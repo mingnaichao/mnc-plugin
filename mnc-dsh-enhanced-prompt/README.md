@@ -93,7 +93,7 @@ dsh plugin --profile desktop add "$PWD"
 ```sh
 cd /path/to/mnc-dsh-enhanced-prompt
 npm pack
-dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.10.tgz
+dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.11.tgz
 ```
 
 ### 启用检查
@@ -181,7 +181,7 @@ dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.10.tgz
 
 ### 切换模式
 
-按钮右侧的小徽标显示当前模式（中文缩写为「均 / 简 / 技 / MNC」，英文为 `B / Min / T / MNC`），悬停提示会给出完整模式名。有三种打开方式，效果一致：
+按钮右侧的小徽标显示当前模式（中文缩写为「均 / 简 / 技 / MNC」，英文为 `B / Min / T / MNC`），悬停提示会给出完整模式名。每个模式名后有一个小提示图标，鼠标悬浮可查看该模式的说明与推荐使用场景。有三种打开方式，效果一致：
 
 1. 点击模式徽标；
 2. 右键点击鲸鱼尾增强按钮；

@@ -178,6 +178,13 @@ test('mode hints explain what each mode does and when to use it', () => {
   assert.match(DICTIONARIES.en['settings.rules.hint'], /Intent-first for vague drafts/);
 });
 
+test('mode menu rows expose their explanation and recommended scenario as a hover hint', () => {
+  assert.match(source, /hint: t\(RULE_HINT_KEYS\[id\]\)/);
+  assert.match(source, /'aria-describedby': `mnc-dep-rule-tip-\$\{index\}`/);
+  assert.match(source, /className: 'mnc-dep_ruleHint'/);
+  assert.match(source, /role: 'tooltip', className: 'mnc-dep_ruleTip'/);
+});
+
 test('intent-first uses MNC as its mode abbreviation', () => {
   const { plugin } = loadClient();
   const { DICTIONARIES } = plugin.__testing;
@@ -294,6 +301,8 @@ test('client apply registers only mnc-prefixed locale and slot ids, and installs
   assert.match(styles[0].textContent, /\.mnc-dep_ruleMenu\{[^}]*background:var\(--dsw-menu-surface-fill/);
   assert.match(styles[0].textContent, /\.mnc-dep_ruleMenu\{[^}]*backdrop-filter:var\(--dsw-menu-backdrop-filter\)/);
   assert.match(styles[0].textContent, /\.mnc-dep_ruleItem:hover,\.mnc-dep_ruleItem\[data-active="true"\]\{background:var\(--dsw-alias-interactive-bg-hover/);
+  assert.match(styles[0].textContent, /\.mnc-dep_ruleHint:hover ~ \.mnc-dep_ruleTip\{opacity:1;visibility:visible\}/);
+  assert.match(styles[0].textContent, /\.mnc-dep_ruleTip\{[^}]*background:var\(--dsw-alias-tooltip-bg\)/);
   assert.match(styles[0].textContent, /@keyframes mnc-dep-twist/);
   assert.match(styles[0].textContent, /mnc-dep-twist 1000ms steps\(1,end\) infinite/);
   assert.match(styles[0].textContent, /animation:mnc-dep-status 2600ms ease forwards/);
