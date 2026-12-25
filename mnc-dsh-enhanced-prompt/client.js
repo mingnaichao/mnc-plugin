@@ -155,10 +155,10 @@ window.__ModuleLoader__.load({
 .mnc-dep_ruleItem:hover,.mnc-dep_ruleItem[data-active="true"]{background:var(--dsw-alias-interactive-bg-hover,var(--dsw-alias-bg-layer-2))}
 .mnc-dep_ruleItem:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-2px}
 .mnc-dep_ruleMark{display:inline-block;flex:0 0 auto;width:10px;height:10px;color:var(--dsw-alias-brand-primary);font-size:10px;line-height:10px;text-align:center}
-.mnc-dep_ruleLabel{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mnc-dep_ruleHint{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-sizing:border-box;width:14px;height:14px;margin:0 -2px 0 0;border:1px solid var(--dsw-alias-border-l2);border-radius:50%;color:var(--dsw-alias-label-tertiary);font-size:10px;font-weight:600;line-height:1;cursor:help}
+.mnc-dep_ruleLabel{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mnc-dep_ruleHint{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-sizing:border-box;width:14px;height:14px;margin:0;border:1px solid var(--dsw-alias-border-l2);border-radius:50%;color:var(--dsw-alias-label-tertiary);font-size:10px;font-weight:600;line-height:1;cursor:help}
 .mnc-dep_ruleHint:hover{color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l3)}
-.mnc-dep_ruleAbbr{flex:0 0 auto;color:var(--dsw-alias-label-secondary);font-size:10px}
+.mnc-dep_ruleAbbr{flex:0 0 auto;margin-left:auto;color:var(--dsw-alias-label-secondary);font-size:10px}
 .mnc-dep_ruleTip{position:absolute;z-index:5;box-sizing:border-box;width:280px;max-width:calc(100vw - 24px);padding:8px 10px;border-radius:var(--dsw-radius-sm,6px);background:var(--dsw-alias-tooltip-bg);box-shadow:var(--dsw-shadow-lv2,0 4px 12px rgba(0,0,0,.16));color:var(--dsw-alias-tooltip-label);font-size:12px;font-weight:400;line-height:18px;text-align:left;white-space:normal;overflow-wrap:break-word;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 120ms ease,visibility 120ms ease}
 .mnc-dep_ruleHint:hover ~ .mnc-dep_ruleTip{opacity:1;visibility:visible}
 .mnc-dep_ruleMenu[data-tip-placement="left"] .mnc-dep_ruleTip{right:calc(100% + 10px);top:50%;transform:translateY(-50%)}
