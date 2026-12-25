@@ -93,7 +93,7 @@ dsh plugin --profile desktop add "$PWD"
 ```sh
 cd /path/to/mnc-dsh-enhanced-prompt
 npm pack
-dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.13.tgz
+dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.14.tgz
 ```
 
 ### 启用检查
@@ -196,7 +196,7 @@ dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.13.tgz
 输入框按钮的视觉与状态反馈参考了 `dsh-prompt-rewriter`：
 
 - **静止态**：灰色鲸鱼尾轮廓，当前模式缩写显示在按钮右上角的白色小徽标里；徽标绝对定位，不占用输入框控件行的宽度。
-- **增强中**：鲸鱼尾保持静止轮廓，品牌色从左向右逐渐填充（约 `1600ms` 循环一次）；旁边只显示「点击停止」四个字。`prefers-reduced-motion` 下直接显示完整填充色，不播放动画。
+- **增强中**：鲸鱼尾保持静止轮廓；品牌色从左向右逐渐填充轮廓内部，直到整只尾巴被铺满（约 `1600ms` 循环一次），随后淡出并重新填充。旁边只显示「点击停止」四个字。`prefers-reduced-motion` 下直接显示完整实心鲸鱼尾，不播放动画。
 - **完成**：图标切换为蓝色回退箭头；顶部状态提示显示所用模式并带参考样式的淡入/淡出动画（约 2.6 秒后自动消失，不会推开控件行）。
 - **失败**：图标切换为红色重试图标（环形箭头），旁边显示错误摘要；点击摘要展开详情和「重试」按钮。
 - **模式切换**：徽标、菜单选中圆点、键盘高亮与切换后的状态提示都使用参考的交互语言；选择后徽标立即变成新模式的缩写。

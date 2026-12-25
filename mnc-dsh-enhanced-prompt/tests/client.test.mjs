@@ -102,13 +102,19 @@ test('shortcut matching supports Mod, explicit modifiers, F-keys and rejects mis
 
 test('whale-tail keeps the reference contour and the busy state fills it progressively', () => {
   const { plugin } = loadClient();
-  const { WHALE_TAIL_PATH, WHALE_VIEWBOX } = plugin.__testing;
+  const { WHALE_TAIL_PATH, WHALE_SILHOUETTE_PATH, WHALE_VIEWBOX } = plugin.__testing;
   assert.equal(WHALE_VIEWBOX, '20 40 300 240');
   assert.equal(
     createHash('sha256').update(WHALE_TAIL_PATH).digest('hex'),
     '5c2a32f0faa86d1b8d338d011429e19c7542ff638a3872775f6bc638dce55122',
   );
+  assert.equal(
+    createHash('sha256').update(WHALE_SILHOUETTE_PATH).digest('hex'),
+    '62eea1d455f319f228b251510b799fa396b3723c1f6555e29e7cadbd06231028',
+  );
   assert.doesNotMatch(source, /mnc-dep-twist|TWIST_FRAMES|twistKeyframesRule/);
+  assert.match(source, /tail\(WHALE_TAIL_PATH\)/);
+  assert.match(source, /tail\(WHALE_SILHOUETTE_PATH\)/);
   assert.match(source, /className: 'mnc-dep_busyFill'/);
 });
 
@@ -305,7 +311,8 @@ test('client apply registers only mnc-prefixed locale and slot ids, and installs
   assert.match(styles[0].textContent, /\.mnc-dep_ruleTip\{[^}]*background:var\(--dsw-alias-tooltip-bg\)/);
   assert.match(styles[0].textContent, /@keyframes mnc-dep-tail-fill/);
   assert.match(styles[0].textContent, /\.mnc-dep_busyFill\{[^}]*animation:mnc-dep-tail-fill 1600ms ease-in-out infinite/);
-  assert.match(styles[0].textContent, /\.mnc-dep_busyTail \.mnc-dep_tail:first-child\{opacity:\.24\}/);
+  assert.match(styles[0].textContent, /@keyframes mnc-dep-tail-fill\{0%\{clip-path:inset\(0 100% 0 0\);opacity:1\}/);
+  assert.doesNotMatch(styles[0].textContent, /\.mnc-dep_busyTail \.mnc-dep_tail:first-child\{opacity/);
   assert.doesNotMatch(styles[0].textContent, /mnc-dep-twist/);
   assert.match(styles[0].textContent, /animation:mnc-dep-status 2600ms ease forwards/);
   assert.ok(listeners.has('keydown'));

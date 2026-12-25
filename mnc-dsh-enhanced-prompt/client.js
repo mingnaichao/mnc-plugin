@@ -24,6 +24,7 @@ window.__ModuleLoader__.load({
     // 01Virex (MIT). See NOTICE.md for the full upstream license.
     const WHALE_VIEWBOX = "20 40 300 240";
     const WHALE_TAIL_PATH = "M88 84 L93 73 L101 68 L112 68 L125 74 L159 84 L163 87 L168 88 L169 90 L176 93 L179 97 L181 97 L197 118 L233 120 L247 124 L260 130 L285 136 L290 140 L293 146 L292 159 L287 168 L277 178 L262 187 L238 193 L206 195 L202 196 L198 200 L196 205 L196 217 L200 239 L201 262 L196 269 L189 269 L185 266 L184 263 L183 239 L179 217 L180 200 L185 189 L190 184 L201 179 L239 176 L257 171 L267 165 L273 159 L276 151 L262 148 L232 137 L192 134 L184 129 L175 115 L167 107 L160 104 L159 102 L123 91 L111 85 L105 85 L105 98 L112 115 L125 130 L127 130 L135 139 L140 141 L156 156 L163 171 L162 191 L145 231 L139 264 L135 269 L127 269 L124 267 L122 262 L126 238 L132 218 L143 195 L147 176 L143 166 L122 148 L120 148 L104 132 L104 130 L95 119 L89 104 Z";
+    const WHALE_SILHOUETTE_PATH = "M88 84 L93 73 L101 68 L112 68 L125 74 L159 84 L163 87 L168 88 L169 90 L176 93 L179 97 L181 97 L197 118 L233 120 L247 124 L260 130 L285 136 L290 140 L293 146 L292 159 L287 168 L277 178 L262 187 L238 193 L206 195 L202 196 L198 200 L196 205 L196 217 L200 239 L201 262 L196 269 L189 269 L135 269 L127 269 L124 267 L122 262 L126 238 L132 218 L143 195 L147 176 L143 166 L122 148 L120 148 L104 132 L104 130 L95 119 L89 104 Z";
     const TAIL_FILL_DURATION_MS = 1600;
     const STATUS_VISIBLE_MS = 2600;
 
@@ -105,7 +106,6 @@ window.__ModuleLoader__.load({
 .mnc-dep_tail{display:block;width:20px;height:16px;overflow:visible;color:currentColor}
 .mnc-dep_busyTail{position:relative;display:block;width:20px;height:16px;overflow:visible;color:var(--dsw-alias-brand-primary,#4176e6)}
 .mnc-dep_busyTail .mnc-dep_tail{position:absolute;inset:0;width:100%;height:100%}
-.mnc-dep_busyTail .mnc-dep_tail:first-child{opacity:.24}
 .mnc-dep_busyFill{position:absolute;inset:0;overflow:hidden;animation:mnc-dep-tail-fill ${TAIL_FILL_DURATION_MS}ms ease-in-out infinite}
 .mnc-dep_tail path{fill:currentColor;fill-rule:evenodd}
 @keyframes mnc-dep-tail-fill{0%{clip-path:inset(0 100% 0 0);opacity:1}65%{clip-path:inset(0 0 0 0);opacity:1}85%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
@@ -545,11 +545,11 @@ window.__ModuleLoader__.load({
         'aria-hidden': 'true',
         focusable: 'false',
       };
-      const tail = () => h('svg', svgProps, h('path', { d: WHALE_TAIL_PATH }));
-      if (!busy) return tail();
+      const tail = (path) => h('svg', svgProps, h('path', { d: path }));
+      if (!busy) return tail(WHALE_TAIL_PATH);
       return h('span', { className: 'mnc-dep_busyTail', 'aria-hidden': 'true' },
-        tail(),
-        h('span', { className: 'mnc-dep_busyFill' }, tail()));
+        tail(WHALE_TAIL_PATH),
+        h('span', { className: 'mnc-dep_busyFill' }, tail(WHALE_SILHOUETTE_PATH)));
     }
 
     function Icon({ children }) {
@@ -1675,6 +1675,7 @@ window.__ModuleLoader__.load({
         createTaskStore,
         DICTIONARIES,
         WHALE_TAIL_PATH,
+        WHALE_SILHOUETTE_PATH,
         WHALE_VIEWBOX,
       }),
     });
