@@ -100,18 +100,16 @@ test('shortcut matching supports Mod, explicit modifiers, F-keys and rejects mis
   assert.equal(matchesShortcut(modShiftE, 'Mod+Shift'), false);
 });
 
-test('whale-tail contours and the busy twist animation mirror the reference assets', () => {
+test('whale-tail keeps the reference contour and the busy state fills it progressively', () => {
   const { plugin } = loadClient();
-  const { TWIST_FRAMES, TWIST_VIEWBOX, twistKeyframesRule } = plugin.__testing;
-  assert.equal(TWIST_FRAMES.length, 36);
-  assert.equal(TWIST_VIEWBOX, '20 40 300 240');
+  const { WHALE_TAIL_PATH, WHALE_VIEWBOX } = plugin.__testing;
+  assert.equal(WHALE_VIEWBOX, '20 40 300 240');
   assert.equal(
-    createHash('sha256').update([...TWIST_FRAMES].join('\n')).digest('hex'),
-    'feb9f78b9fd80e276a0344c55c4d1a4660ce5466c91dd547c3f2302b77c29e25',
+    createHash('sha256').update(WHALE_TAIL_PATH).digest('hex'),
+    '5c2a32f0faa86d1b8d338d011429e19c7542ff638a3872775f6bc638dce55122',
   );
-  const keyframes = twistKeyframesRule();
-  assert.match(keyframes, /^@keyframes mnc-dep-twist\{/);
-  assert.equal((keyframes.match(/d:path\('/g) ?? []).length, 37);
+  assert.doesNotMatch(source, /mnc-dep-twist|TWIST_FRAMES|twistKeyframesRule/);
+  assert.match(source, /className: 'mnc-dep_busyFill'/);
 });
 
 test('client exposes four canonical modes, namespaced ids and migration aliases', () => {
@@ -305,8 +303,10 @@ test('client apply registers only mnc-prefixed locale and slot ids, and installs
   assert.match(styles[0].textContent, /\.mnc-dep_ruleAbbr\{flex:0 0 auto;margin-left:auto/);
   assert.match(styles[0].textContent, /\.mnc-dep_ruleHint:hover ~ \.mnc-dep_ruleTip\{opacity:1;visibility:visible\}/);
   assert.match(styles[0].textContent, /\.mnc-dep_ruleTip\{[^}]*background:var\(--dsw-alias-tooltip-bg\)/);
-  assert.match(styles[0].textContent, /@keyframes mnc-dep-twist/);
-  assert.match(styles[0].textContent, /mnc-dep-twist 1000ms steps\(1,end\) infinite/);
+  assert.match(styles[0].textContent, /@keyframes mnc-dep-tail-fill/);
+  assert.match(styles[0].textContent, /\.mnc-dep_busyFill\{[^}]*animation:mnc-dep-tail-fill 1600ms ease-in-out infinite/);
+  assert.match(styles[0].textContent, /\.mnc-dep_busyTail \.mnc-dep_tail:first-child\{opacity:\.24\}/);
+  assert.doesNotMatch(styles[0].textContent, /mnc-dep-twist/);
   assert.match(styles[0].textContent, /animation:mnc-dep-status 2600ms ease forwards/);
   assert.ok(listeners.has('keydown'));
   assert.ok(effects.every((label) => typeof label === 'string' && label.startsWith('mnc-dsh-enhanced-prompt')));
