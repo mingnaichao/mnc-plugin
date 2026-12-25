@@ -103,7 +103,7 @@ window.__ModuleLoader__.load({
 .mnc-dep_button[data-busy="true"]{color:var(--dsw-alias-brand-primary,#4176e6);cursor:progress}
 .mnc-dep_button[data-state="undo"]{color:var(--dsw-alias-brand-primary,#4176e6)}
 .mnc-dep_button[data-state="error"]{color:var(--dsw-alias-state-error-primary)}
-.mnc-dep_tail{display:block;width:20px;height:16px;overflow:visible;color:currentColor}
+.mnc-dep_tail{display:block;width:20px;height:16px;overflow:visible;color:currentColor;transform:translateY(-1px)}
 .mnc-dep_busyTail{position:relative;display:block;width:20px;height:16px;overflow:visible;color:var(--dsw-alias-brand-primary,#4176e6)}
 .mnc-dep_busyTail .mnc-dep_tail{position:absolute;inset:0;width:100%;height:100%}
 .mnc-dep_busyFill{position:absolute;inset:0;overflow:hidden;animation:mnc-dep-tail-fill ${TAIL_FILL_DURATION_MS}ms ease-in-out infinite}
