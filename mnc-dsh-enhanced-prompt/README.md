@@ -93,7 +93,7 @@ dsh plugin --profile desktop add "$PWD"
 ```sh
 cd /path/to/mnc-dsh-enhanced-prompt
 npm pack
-dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.9.tgz
+dsh plugin --profile desktop add ./mnc-dsh-enhanced-prompt-1.3.10.tgz
 ```
 
 ### 启用检查

@@ -291,6 +291,9 @@ test('client apply registers only mnc-prefixed locale and slot ids, and installs
   assert.ok(styles.length >= 1);
   assert.match(styles[0].textContent, /\.mnc-dep_button\{/);
   assert.match(styles[0].textContent, /\.mnc-dep_badge\{position:absolute;right:-5px;top:-5px/);
+  assert.match(styles[0].textContent, /\.mnc-dep_ruleMenu\{[^}]*background:var\(--dsw-menu-surface-fill/);
+  assert.match(styles[0].textContent, /\.mnc-dep_ruleMenu\{[^}]*backdrop-filter:var\(--dsw-menu-backdrop-filter\)/);
+  assert.match(styles[0].textContent, /\.mnc-dep_ruleItem:hover,\.mnc-dep_ruleItem\[data-active="true"\]\{background:var\(--dsw-alias-interactive-bg-hover/);
   assert.match(styles[0].textContent, /@keyframes mnc-dep-twist/);
   assert.match(styles[0].textContent, /mnc-dep-twist 1000ms steps\(1,end\) infinite/);
   assert.match(styles[0].textContent, /animation:mnc-dep-status 2600ms ease forwards/);
