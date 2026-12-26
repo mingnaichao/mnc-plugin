@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "mnc-prompt-enhance",
+  "version": "1.0.0",
+  "description": "MNC prompt enhancement for Claude Code: the /mnc-enhance slash command rewrites a draft into a clearer, executable prompt using the four rule sets from mnc-dsh-enhanced-prompt (balanced, minimal, technical, intent-first).",
+  "author": {
+    "name": "mingnaichao"
+  },
+  "license": "MIT",
+  "keywords": [
+    "prompt",
+    "prompt-engineering",
+    "claude-code",
+    "slash-command"
+  ],
+  "commands": [
+    "./commands/mnc-enhance.md"
+  ]
+}

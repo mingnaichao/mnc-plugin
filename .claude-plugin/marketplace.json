@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "mnc-plugin",
+  "description": "MNC plugins for Claude Code. Currently ships /mnc-enhance prompt enhancement (balanced, minimal, technical, intent-first).",
+  "owner": {
+    "name": "mingnaichao"
+  },
+  "plugins": [
+    {
+      "name": "mnc-prompt-enhance",
+      "source": "./mnc-claude-enhanced-prompt",
+      "description": "MNC prompt enhancement for Claude Code: the /mnc-enhance slash command with four rule sets (balanced, minimal, technical, intent-first).",
+      "version": "1.0.0"
+    }
+  ]
+}
